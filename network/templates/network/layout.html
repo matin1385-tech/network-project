@@ -1,0 +1,52 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Network</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'network/style.css' %}">
+</head>
+<body data-username="{% if user.is_authenticated %}{{ user.username }}{% endif %}">
+    <nav class="navbar navbar-expand-lg" id="topbar">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">NetWork</a>
+            <div class="d-none d-lg-flex mx-auto gap-2">
+                <a href="/" class="btn btn-primary">Home</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'following' %}" class="btn btn-primary">Following</a>
+                {% endif %}
+            </div>
+            <div class="d-flex ms-auto gap-2 align-items-center">
+                <button id="theme-toggle" class="btn btn-outline-secondary">☀️ Dark</button>
+
+                {% if user.is_authenticated %}
+                    <a href="/profile/{{ user.username }}/" class="btn btn-outline-primary">{{ user.username }}</a>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-outline-success">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="container mt-4">
+        {% block content %}
+        <div class="card" data-post-id="1">
+            <p class="post-content">This is a sample post content. Replace with dynamic content.</p>
+            <div class="d-flex gap-2">
+                <button class="edit-btn btn btn-sm btn-secondary">Edit</button>
+                <button class="like-btn btn btn-sm btn-primary" data-liked="0">
+                    Like <span class="badge">0</span>
+                </button>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'network/network.js' %}"></script>
+</body>
+</html>

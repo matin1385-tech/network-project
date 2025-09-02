@@ -1,0 +1,17 @@
+{% extends 'network/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <h3>Register</h3>
+    {% if message %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><input class="form-control" name="username" placeholder="Username"></div>
+        <div class="mb-3"><input class="form-control" name="email" placeholder="Email" type="email"></div>
+        <div class="mb-3"><input class="form-control" name="password" placeholder="Password" type="password"></div>
+        <div class="mb-3"><input class="form-control" name="confirmation" placeholder="Confirm password" type="password"></div>
+        <button class="btn btn-success">Register</button>
+    </form>
+{% endblock %}

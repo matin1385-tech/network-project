@@ -1,0 +1,15 @@
+{% extends 'network/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <h3>Login</h3>
+    {% if message %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3"><input class="form-control" name="username" placeholder="Username"></div>
+        <div class="mb-3"><input class="form-control" name="password" placeholder="Password" type="password"></div>
+        <button class="btn btn-primary">Login</button>
+    </form>
+{% endblock %}

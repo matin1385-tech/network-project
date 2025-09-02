@@ -1,0 +1,48 @@
+{% extends 'network/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3 p-3">
+        <h4>{{ profile_user.username }}</h4>
+        <p>{{ followers }} followers • {{ following }} following</p>
+        {% if user.is_authenticated and user != profile_user %}
+            <form action="{% url 'toggle_follow' profile_user.username %}" method="post">
+                {% csrf_token %}
+                {% if is_following %}
+                <button type="submit" class="btn btn-danger">Unfollow</button>
+                {% else %}
+                <button type="submit" class="btn btn-primary">Follow</button>
+                {% endif %}
+            </form>
+        {% endif %}
+        </div>
+        {% for post in page_obj.object_list %}
+            <div class="card mb-3">
+            <div class="card-body">
+                <p>{{ post.content }}</p>
+                <small class="text-muted">{{ post.timestamp }}</small>
+            </div>
+            </div>
+        {% endfor %}
+        <nav>
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+            {% endif %}
+            <li class="page-item disabled">
+                <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+        </nav>
+    </div>
+    </div>
+{% endblock %}

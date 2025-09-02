@@ -1,0 +1,73 @@
+{% extends 'network/layout.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="row">
+    <div class="col-md-8">
+        {% if user.is_authenticated %}
+            <div class="card mb-3">
+            <div class="card-body">
+                <form action="{% url 'create_post' %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <textarea name="content" class="form-control" placeholder="What's on your mind?" rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-primary">Post</button>
+                </form>
+            </div>
+            </div>
+        {% endif %}
+
+        {% for post in page_obj.object_list %}
+            <div class="card mb-3" data-post-id="{{ post.id }}">
+            <div class="card-body">
+                <h6>
+                    <a href="/profile/{{ post.author.username }}/">{{ post.author.username }}</a> 
+                    <small class="text-muted">{{ post.timestamp }}</small>
+                </h6>
+                <p class="post-content">{{ post.content }}</p>
+                <div class="d-flex gap-2 align-items-center">
+                    <button class="btn btn-sm btn-outline-secondary edit-btn" 
+                            {% if not user.is_authenticated or user.username != post.author.username %}disabled{% endif %}>
+                        Edit
+                    </button>
+                    
+                    <!-- اصلاح این بخش -->
+                    <button class="btn btn-sm btn-outline-primary like-btn" 
+                            data-liked="{% if post.liked_by_user %}1{% else %}0{% endif %}">
+                        Like 
+                        <span class="badge bg-secondary ms-1">{{ post.like_set.count }}</span>
+                    </button>
+                </div>
+            </div>
+            </div>
+        {% endfor %}
+
+        <nav>
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+            {% endif %}
+                <li class="page-item disabled">
+                    <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                </li>
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+        </nav>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+        <h5>Navigation</h5>
+        <a href="/" class="d-block mb-2">Home</a>
+        <a href="/following/" class="d-block mb-2">Following</a>
+        </div>
+    </div>
+    </div>
+{% endblock %}
+
